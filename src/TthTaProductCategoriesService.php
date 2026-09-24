@@ -37,6 +37,11 @@ class TthTaProductCategoriesService extends SharpApiClient
                 'sharpapi-tth-ta-product-categories.api_job_status_polling_wait',
                 180)
         );
+        $this->setUseCustomInterval(
+            (bool) config(
+                'sharpapi-tth-ta-product-categories.api_job_status_use_polling_interval',
+                false)
+        );
         $this->setUserAgent('SharpAPILaravelTthTaProductCategories/1.0.0');
     }
 
@@ -46,13 +51,13 @@ class TthTaProductCategoriesService extends SharpApiClient
      * Provide the product name and its parameters to get the best category matches possible.
      * Comes in handy with populating product catalogue data and bulk product processing.
      *
-     * @param string $productName The name of the product to categorize
-     * @param string|null $city The city related to the product (optional)
-     * @param string|null $country The country related to the product (optional)
-     * @param string|null $language The language for the response (optional)
-     * @param int|null $maxQuantity Maximum number of categories to return (optional)
-     * @param string|null $voiceTone The tone of voice for the response (optional)
-     * @param string|null $context Additional context for better categorization (optional)
+     * @param  string  $productName  The name of the product to categorize
+     * @param  string|null  $city  The city related to the product (optional)
+     * @param  string|null  $country  The country related to the product (optional)
+     * @param  string|null  $language  The language for the response (optional)
+     * @param  int|null  $maxQuantity  Maximum number of categories to return (optional)
+     * @param  string|null  $voiceTone  The tone of voice for the response (optional)
+     * @param  string|null  $context  Additional context for better categorization (optional)
      * @return string The categorization result or an error message
      *
      * @throws GuzzleException
