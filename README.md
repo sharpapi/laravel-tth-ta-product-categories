@@ -57,7 +57,13 @@ $categories = $service->toursAndActivitiesProductCategories(
     'Full-day guided hiking tour with experienced guides, includes lunch and transportation' // optional context
 );
 
-// $categories will contain a JSON string with the categorization results
+// $categories is a status URL, not the result. fetchResults() polls until the job finishes
+// (run it in a queued job, not in a web request).
+$job = $service->fetchResults($categories);
+
+if ($job->status === \SharpAPI\Core\Enums\SharpApiJobStatusEnum::SUCCESS->value) {
+    $result = json_decode($job->getResultJson(), true);
+}
 ```
 
 ## Parameters
@@ -72,7 +78,7 @@ $categories = $service->toursAndActivitiesProductCategories(
 
 ## Response Format
 
-The response is a JSON string containing categories with weight scores:
+`fetchResults()` returns a `SharpApiJob`; its result is the `attributes.result` part of the API response below:
 
 ```json
 {
@@ -139,6 +145,20 @@ The weight score is a value between 1.0 and 10.0, where 10.0 represents 100% rel
 - Works with multiple languages
 - Allows for additional context to improve categorization accuracy
 - Helps organize product catalogs and improve search functionality
+
+## AI agents (Laravel Boost)
+
+This package ships a [Laravel Boost](https://github.com/laravel/boost) skill, `sharpapi-tth-ta-product-categories`, that teaches AI coding agents how to call `TthTaProductCategoriesService` correctly: submit, then `fetchResults()` in a queued job, check the job status, and read the result. It loads on demand and adds no always-on guideline. Boost 2 or newer is required.
+
+In the host app:
+
+```bash
+composer require laravel/boost --dev
+php artisan boost:install             # first time
+php artisan boost:update --discover   # already using Boost
+```
+
+Select `sharpapi/laravel-tth-ta-product-categories` when Boost lists the packages it found.
 
 ## Credits
 
