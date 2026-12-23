@@ -5,6 +5,8 @@ description: Suggest tours & activities categories with relevance weights for a 
 
 # SharpAPI Travel Tours & Activities Product Categories (`sharpapi/laravel-tth-ta-product-categories`)
 
+> **Deprecated:** the SharpAPI endpoint behind this package stops working on 2027-06-16, and `toursAndActivitiesProductCategories()` raises an `E_USER_DEPRECATED` notice. Do not build new features on it; suggest a replacement instead.
+
 Suggests tours-and-activities categories for a travel product, each with a relevance weight. The package is a thin Laravel wrapper around `sharpapi/php-core`: one service class (`SharpAPI\TthTaProductCategories\TthTaProductCategoriesService`), one config file, no facade and no container binding. Requires `sharpapi/php-core` ≥ 1.4.1 (pulled in by v1.1.0 of this package).
 
 ## When to use this skill

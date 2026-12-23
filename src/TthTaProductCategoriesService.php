@@ -63,6 +63,8 @@ class TthTaProductCategoriesService extends SharpApiClient
      * @throws GuzzleException
      *
      * @api
+     *
+     * @deprecated The SharpAPI /tth/ta_product_categories endpoint stops working on 2027-06-16.
      */
     public function toursAndActivitiesProductCategories(
         string $productName,
@@ -73,6 +75,8 @@ class TthTaProductCategoriesService extends SharpApiClient
         ?string $voiceTone = null,
         ?string $context = null
     ): string {
+        trigger_error('toursAndActivitiesProductCategories() is deprecated: the SharpAPI /tth/ta_product_categories endpoint stops working on 2027-06-16.', E_USER_DEPRECATED);
+
         $response = $this->makeRequest(
             'POST',
             '/tth/ta_product_categories',

@@ -3,6 +3,8 @@
 [![Latest Version on Packagist](https://img.shields.io/packagist/v/sharpapi/laravel-tth-ta-product-categories.svg?style=flat-square)](https://packagist.org/packages/sharpapi/laravel-tth-ta-product-categories)
 [![Total Downloads](https://img.shields.io/packagist/dt/sharpapi/laravel-tth-ta-product-categories.svg?style=flat-square)](https://packagist.org/packages/sharpapi/laravel-tth-ta-product-categories)
 
+> **Deprecated:** the SharpAPI endpoint behind this package stops working on **2027-06-16**. Until then `toursAndActivitiesProductCategories()` keeps working and raises an `E_USER_DEPRECATED` notice. Plan a replacement before that date.
+
 This package provides a Laravel integration for the SharpAPI Tours & Activities Product Categorization service. It allows you to automatically categorize tours and activities products with relevance scores, which is perfect for organizing product catalogs, improving search functionality, and enhancing product discovery.
 
 ## Installation
@@ -159,6 +161,18 @@ php artisan boost:update --discover   # already using Boost
 ```
 
 Select `sharpapi/laravel-tth-ta-product-categories` when Boost lists the packages it found.
+
+## Links
+
+The endpoint behind this package is retired on 2027-06-16. Learn more about [all SharpAPI APIs](https://sharpapi.com/en/catalog) on SharpAPI.com.
+
+Related APIs on SharpAPI.com:
+
+- [Product Categorization API](https://sharpapi.com/en/catalog/ai/e-commerce/product-categorization)
+- [Keywords/Tags Generator API](https://sharpapi.com/en/catalog/ai/content-marketing-automation/keywords-tags-generator)
+- [Product Description Generator API](https://sharpapi.com/en/catalog/ai/e-commerce/product-description-generator)
+
+SharpAPI is a product of [A2Z WEB PTE. LTD.](https://a2zweb.co/).
 
 ## Credits
 
